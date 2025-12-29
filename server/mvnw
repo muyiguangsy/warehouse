@@ -1,0 +1,29 @@
+#!/bin/sh
+
+# Minimal Maven wrapper that delegates to a locally installed Maven.
+# Using a lightweight shim avoids downloading the official wrapper JAR in offline environments.
+
+set -eu
+
+PRG="$0"
+while [ -h "$PRG" ]; do
+  ls=$(ls -ld "$PRG")
+  link=$(expr "$ls" : '.*-> \\(.*\\)$')
+  if expr "$link" : '/.*' > /dev/null; then
+    PRG="$link"
+  else
+    PRG=$(dirname "$PRG")/"$link"
+  fi
+done
+
+BASEDIR=$(dirname "$PRG")
+MAVEN_PROJECTBASEDIR=$(cd "$BASEDIR" && pwd)
+
+if command -v mvn >/dev/null 2>&1; then
+  MVN_CMD="mvn"
+else
+  echo "Apache Maven is required. Install Maven or replace mvn command resolution in mvnw." >&2
+  exit 1
+fi
+
+exec "$MVN_CMD" -f "${MAVEN_PROJECTBASEDIR}/pom.xml" "$@"

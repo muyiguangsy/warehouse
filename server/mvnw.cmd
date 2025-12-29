@@ -1,0 +1,12 @@
+@ECHO OFF
+SETLOCAL
+
+SET PROJECT_DIR=%~dp0
+
+IF EXIST "%JAVA_HOME%" (
+  SET MVN_CMD=mvn
+) ELSE (
+  SET MVN_CMD=mvn
+)
+
+"%MVN_CMD%" -f "%PROJECT_DIR%pom.xml" %*
