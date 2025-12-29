@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse Home</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1>Warehouse</h1>
+        <p class="subtitle">Spring Boot 3 + Thymeleaf starter</p>
+    </div>
+</header>
+
+<main class="container">
+    <section class="card">
+        <h2 th:text="${message}">Welcome message</h2>
+        <p>
+            This starter includes a simple controller, a service that delivers a greeting, and actuator health/info
+            endpoints. Update the code to add your own domain logic and views.
+        </p>
+        <button id="refresh-btn" type="button">Refresh greeting</button>
+        <p id="api-greeting" class="muted"></p>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>Actuator health endpoint: <code>/actuator/health</code> | Info endpoint: <code>/actuator/info</code></p>
+    </div>
+</footer>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
